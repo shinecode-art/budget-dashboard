@@ -84,7 +84,8 @@ export function guessLayout(rows: string[][]): Layout {
   let [out, into] = [find(names, NAMES.out, [date]), find(names, NAMES.in, [date])];
   // "Debit/Credit" in one heading is a single signed column, or a marker. It isn't a pair of columns.
   if (out === into || out < 0 || into < 0) [out, into] = [-1, -1];
-  const amount = out >= 0 ? -1 : find(names, NAMES.amount, [date]);
+  // "Value Date" is a date, although "Value" alone is an amount
+  const amount = out >= 0 ? -1 : names.findIndex((c) => NAMES.amount.test(c) && !NAMES.date.test(c));
   const layout: Layout = {
     header, date, description: find(names, NAMES.description, [date, out, into, amount]),
     amount, out, in: into, order: "dmy", flip: false,

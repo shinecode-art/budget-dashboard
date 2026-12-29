@@ -69,6 +69,18 @@ test("a signed amount, month first, and a card statement", () => {
   assert.deepEqual(readRows(rows, { ...layout, flip: true }).rows.map((r) => r.amount), [800, -300]);
 });
 
+test("a second date column is not taken for the amount", () => {
+  for (const [text, amount] of [
+    ["Transaction Date,Value Date,Description,Amount\n05/12/2026,06/12/2026,Cafe,-8.00", 3],
+    ["Date,Description,Value\n05/12/2026,Cafe,-8.00", 2],
+  ] as const) {
+    const rows = parseCsv(text);
+    const layout = guessLayout(rows);
+    assert.equal(layout.amount, amount);
+    assert.deepEqual(readRows(rows, layout).rows, [{ day: "2026-12-05", description: "Cafe", amount: -800 }]);
+  }
+});
+
 test("an unknown file gives no layout rather than a wrong one", () => {
   const layout = guessLayout(parseCsv("hello,world\n1,2"));
   assert.equal(layout.date, -1);
