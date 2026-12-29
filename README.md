@@ -2,6 +2,8 @@
 
 See where your money goes each month, and what is left to spend.
 
+![The dashboard with made-up sample data: spending, money in, budgets and charts](screenshot.png)
+
 - **Dashboard.** Spending so far against the same day last month, budgets by category, six months of history, and a searchable list.
 - **Import from your bank.** Reads the CSV files banks export. It works out the columns itself and shows them for checking. Importing the same file twice adds nothing twice.
 - **Learns categories.** Once a shop has a category, later imports from that shop get it too.
