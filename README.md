@@ -61,3 +61,7 @@ The database tests run twice, once on the built-in PostgreSQL and once through t
 **There is no login.** The app is made to run on your own computer. Add a login before putting it anywhere others can reach, because this is private financial data.
 
 Transactions typed in by hand are not matched against imported ones, so the same purchase added both ways counts twice.
+
+## How it was made
+
+I built this with the help of AI coding assistants.
